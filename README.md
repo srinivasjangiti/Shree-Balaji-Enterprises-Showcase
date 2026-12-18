@@ -1,66 +1,85 @@
 # Shree Balaji Enterprises
 
-**Client work · Real estate platform · Production deployment**
+**Production real-estate discovery and advisory platform**
 
-A customer-facing property discovery and advisory website for Shree Balaji Enterprises, serving Mumbai and the Mumbai Metropolitan Region. Built by Srinivas Jangiti as a real business website, rather than a sample application.
+A client website built for Shree Balaji Enterprises, connecting property discovery, locality research, financing estimates and advisory enquiries across Mumbai and the Mumbai Metropolitan Region.
 
-[**Visit the live website**](https://shreebalajienterprises.live/) · [Developer portfolio](https://srinivasjangiti.in/) · [LinkedIn](https://www.linkedin.com/in/srinivasajan/)
+Developed by **Srinivas Jangiti** as a live business platform, not a demonstration project.
 
-<a href="https://shreebalajienterprises.live/"><img src="https://raw.githubusercontent.com/srinivasjangiti/srinivasjangiti/main/assets/editorial/sbe.svg" alt="Shree Balaji Enterprises website preview from my public portfolio" width="560" /></a>
+[Visit the live website](https://shreebalajienterprises.live/) · [Portfolio](https://srinivasjangiti.in/) · [LinkedIn](https://www.linkedin.com/in/srinivasajan/)
 
-> This is a documentation-only engineering case study. The production application, proprietary source code, private integrations and business data are not included.
+[![Shree Balaji Enterprises production homepage and property search](assets/property-discovery.webp)](https://shreebalajienterprises.live/)
 
-## The problem
+*The property discovery entry point, organized around location, property type and budget.*
 
-A local real-estate advisory needs more than a static brochure. Prospective buyers, tenants and sellers need to discover relevant properties, understand different localities, estimate affordability and contact the business without navigating fragmented listings or generic enquiry channels.
+## Project at a glance
 
-## What I delivered
+| | |
+| :--- | :--- |
+| **Client** | Shree Balaji Enterprises |
+| **Domain** | Residential and commercial real-estate advisory |
+| **Role** | Website development, information architecture, interactive customer journeys and production deployment |
+| **Technology** | Next.js, TypeScript, Vercel |
+| **Delivery** | Dedicated production domain and publicly accessible customer-facing pages |
+| **Repository** | Public case study; proprietary implementation and business data are excluded |
 
-I built the public-facing website around those real customer journeys, with a consistent information architecture and an interface that connects property research to advisory enquiries.
+## The product challenge
 
-| Capability | Engineering / product contribution | Inspect live |
-| --- | --- | --- |
-| Property discovery | Dedicated buying and rental journeys, listing search and filters, individual property detail pages | [Buy](https://shreebalajienterprises.live/buy) · [Rent](https://shreebalajienterprises.live/rent) |
-| Regional discovery | Locality-specific information and navigation across 13+ areas of the Mumbai Metropolitan Region | [Locations](https://shreebalajienterprises.live/locations) |
-| Property-owner journey | A dedicated selling page that explains the process and provides an enquiry path | [Sell](https://shreebalajienterprises.live/sell) |
-| Affordability tools | Interactive EMI estimator with loan amount, rate and term inputs and a principal/interest breakdown | [Home loans](https://shreebalajienterprises.live/home-loans) |
-| Lead generation | Contextual enquiry forms and direct contact pathways for different customer needs | [Website](https://shreebalajienterprises.live/) |
+Customers rarely arrive with a complete understanding of their location, budget or next step. A real-estate website must help users move between available properties, unfamiliar neighbourhoods, financing questions and an enquiry without treating every visitor as the same type of customer.
 
-## Technical overview
+The site therefore connects multiple discovery paths to contextually relevant advisory services.
 
-**Stack:** Next.js · TypeScript · Vercel
+| Customer intent | Delivered experience |
+| :--- | :--- |
+| Find a home or rental | [Buying](https://shreebalajienterprises.live/buy) and [rental](https://shreebalajienterprises.live/rent) journeys with listing discovery and property details. |
+| Decide where to search | [Locality discovery](https://shreebalajienterprises.live/locations) across Mumbai and the wider MMR. |
+| Understand affordability | [Home-loan guidance](https://shreebalajienterprises.live/home-loans) and interactive EMI estimation. |
+| Sell or list a property | A dedicated [seller journey](https://shreebalajienterprises.live/sell). |
+| Speak to an advisor | Contextual enquiry and contact pathways across the website. |
 
-The following diagram represents the public user journeys, not confidential infrastructure or an internal system design.
+![Shree Balaji Enterprises property services directory](assets/property-services.webp)
+
+*Distinct entry points for residential, rental, commercial and financing needs.*
+
+## Product architecture
+
+The diagram shows the public-facing journey, not private infrastructure or internal business systems.
 
 ```mermaid
-flowchart LR
-    A[Visitor] --> B[Property platform]
-    B --> C[Buy and rent discovery]
-    B --> D[Locality guides]
-    B --> E[EMI estimator]
-    B --> F[Sell property]
-    C --> G[Property detail]
-    D --> C
-    G --> H[Enquiry or contact]
-    E --> H
-    F --> H
+flowchart TD
+    A["Homepage and navigation"] --> B["Property discovery"]
+    A --> C["Neighbourhood guides"]
+    A --> D["Advisory service pages"]
+    B --> E["Listing details"]
+    C --> B
+    D --> F["Financing estimator or seller guidance"]
+    E --> G["Contextual enquiry"]
+    F --> G
 ```
 
-### Engineering priorities
+### Engineering and product decisions
 
-- Distinct, interlinked page types for listings, individual properties, localities and advisory services.
-- Search-oriented information architecture with descriptive page titles and publicly discoverable routes.
-- Interactive estimates and enquiry-focused user journeys that support the business's real workflows.
-- Consistent visual design and a production deployment on a dedicated domain.
+- **Intent-led structure:** Separate buying, renting, selling, locality and financing experiences instead of a single generic listings page.
+- **Structured discovery:** Search and filter interactions, individual property pages and interlinked regional guides support progressively narrower decisions.
+- **Interactive decision support:** An EMI calculator lets visitors explore different repayment scenarios before initiating a financing enquiry.
+- **Production delivery:** Next.js and TypeScript provide the application foundation, with Vercel hosting and a dedicated business domain.
 
-## Delivery evidence
+[Read the engineering case study](docs/engineering.md) for the page model, decision-support workflow and delivery boundaries.
 
-- **Live production website:** [shreebalajienterprises.live](https://shreebalajienterprises.live/)
-- **Public attribution:** The website footer identifies Srinivas Jangiti as its builder.
-- **Observable scope:** Property listings, individual detail pages, area guides, selling and financing pages, calculator and enquiry interfaces.
+![Shree Balaji Enterprises neighbourhood discovery cards](assets/neighbourhoods.webp)
 
-Traffic, conversion, ranking and performance improvements are not reported here because no independently verified measurement is available. The live website is the primary demonstration; this repository is not a runnable copy of the application.
+*Locality-based discovery connects regional context to property exploration.*
 
-## Source and confidentiality
+## Evidence of delivery
 
-The application was developed for Shree Balaji Enterprises. Production source code, credentials, private data, internal administration and other non-public business details are intentionally excluded. No open-source licence is granted for the production application. The linked public preview is provided only to demonstrate delivered work.
+The [production website](https://shreebalajienterprises.live/) is the primary demonstration. Its public footer attributes the website to Srinivas Jangiti. The [review guide](docs/verification.md) provides a practical way to inspect the delivered public flows without submitting real enquiries or accessing restricted systems.
+
+Traffic, lead conversion, search ranking and performance improvements are not claimed without verified measurements.
+
+## Client confidentiality
+
+This is documentation-only client work. Production source code, internal tooling, integrations, credentials, private property records and customer data remain outside the public repository. Screenshots are captures of the public-facing website. No licence to the proprietary implementation is granted by this showcase.
+
+---
+
+[Srinivas Jangiti](https://srinivasjangiti.in/) · [LinkedIn](https://www.linkedin.com/in/srinivasajan/) · [GitHub](https://github.com/srinivasjangiti)
